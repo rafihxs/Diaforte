@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para a Gaby</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 187, 0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(132, 188, 255, 0.22), transparent 35%),
+        linear-gradient(135deg, #0f0a17, #21142e, #120d1d);
+      color: #fff7fb;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 26px;
+      justify-content: center;
+      align-items: center;
+      animation: entrada 0.8s ease;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 880px;
+      padding: 44px 32px;
+      text-align: center;
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(20px);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffd6e8;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 7vw, 3.6rem);
+      color: #ffe0ef;
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px rgba(255, 122, 187, 0.45);
+    }
+
+    p {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #f7eaf4;
+      margin: 16px 0;
+    }
+
+    .box {
+      margin-top: 26px;
+      padding: 26px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 214, 232, 0.22);
+    }
+
+    .frase {
+      color: #ffe1f0;
+      font-weight: 700;
+    }
+
+    button {
+      margin: 14px 8px 0;
+      padding: 15px 32px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7abb, #b892ff, #84bcff);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 16px 38px rgba(255, 122, 187, 0.3);
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 24px 55px rgba(255, 122, 187, 0.42);
+    }
+
+    .game-area {
+      position: relative;
+      height: 230px;
+      margin-top: 18px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 30px;
+      cursor: pointer;
+      user-select: none;
+      animation: cair 3.8s linear forwards;
+    }
+
+    .score {
+      margin-top: 14px;
+      color: #ffd6e8;
+      font-weight: 700;
+    }
+
+    #mensagemJogo {
+      display: none;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #d8c6e8;
+    }
+
+    footer span {
+      color: #ffd6e8;
+      font-weight: 700;
+    }
+
+    @keyframes entrada {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cair {
+      from {
+        transform: translateY(-50px);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(280px);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 34px 22px;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="page active" id="page1">
+    <main class="card">
+      <div class="tag">feito especialmente para você</div>
+      <h1>Para a Gaby</h1>
+
+      <p>
+        Esse site não é só uma página bonita.  
+        É um pedacinho do meu carinho tentando chegar até você,
+        mesmo quando a distância insiste em ficar no meio.
+      </p>
+
+      <div class="box">
+        <p class="frase">
+          Quando o dia pesar, volta aqui.
+        </p>
+        <p>
+          Porque esse cantinho foi feito para te lembrar que você é amada,
+          admirada e muito mais forte do que imagina.
+        </p>
+      </div>
+
+      <button onclick="mudarPagina(2)">Entrar</button>
+    </main>
+  </section>
+
+  <section class="page" id="page2">
+    <main class="card">
+      <div class="tag">sobre a sua força</div>
+      <h1>Você é incrível</h1>
+
+      <p>
+        Eu sei que tem dias em que você se sente cansada,
+        em que parece que o mundo exige demais de você.
+      </p>
+
+      <div class="box">
+        <p>
+          Mas mesmo assim, você continua.  
+          Continua tentando, continua enfrentando, continua sendo luz
+          até quando o seu próprio dia parece escuro.
+        </p>
+
+        <p class="frase">
+          Gaby, sua força não está em nunca cansar.
+          Sua força está em continuar, mesmo cansada.
+        </p>
+      </div>
+
+      <button onclick="mudarPagina(1)">Voltar</button>
+      <button onclick="mudarPagina(3)">Continuar</button>
+    </main>
+  </section>
+
+  <section class="page" id="page3">
+    <main class="card">
+      <div class="tag">sobre a distância</div>
+      <h1>Mesmo longe</h1>
+
+      <p>
+        Tem dias em que eu queria estar aí só para te receber depois do trabalho,
+        te abraçar sem pressa e dizer: “descansa, meu amor, você já fez muito hoje”.
+      </p>
+
+      <div class="box">
+        <p>
+          A distância pode impedir meu abraço agora,
+          mas nunca vai impedir meu amor de encontrar um caminho até você.
+        </p>
+
+        <p class="frase">
+          Eu não estou perto do jeito que queria,
+          mas estou com você do jeito que posso: com carinho, cuidado e escolha.
+        </p>
+      </div>
+
+      <button onclick="mudarPagina(2)">Voltar</button>
+      <button onclick="mudarPagina(4)">Ir para o jogo</button>
+    </main>
+  </section>
+
+  <section class="page" id="page4">
+    <main class="card">
+      <div class="tag">mini jogo do carinho</div>
+      <h1>Junte 7 corações</h1>
+
+      <p>
+        Cada coração é um pedacinho do meu amor atravessando a distância
+        para chegar até você.
+      </p>
+
+      <button onclick="iniciarJogo()">Começar</button>
+
+      <div class="game-area" id="gameArea"></div>
+      <div class="score" id="score">Carinhos recebidos: 0/7</div>
+
+      <div class="box" id="mensagemJogo">
+        <p class="frase">
+          Você juntou todos os carinhos.
+        </p>
+        <p>
+          Mesmo longe, meu amor sempre encontra um jeito de chegar até você.
+        </p>
+      </div>
+
+      <button onclick="mudarPagina(3)">Voltar</button>
+      <button onclick="mudarPagina(5)">Mensagem final</button>
+    </main>
+  </section>
+
+  <section class="page" id="page5">
+    <main class="card">
+      <div class="tag">uma mensagem só sua</div>
+      <h1>Gaby, respire fundo</h1>
+
+      <div class="box">
+        <p>
+          Você venceu mais um dia.  
+          Talvez tenha sido cansativo, talvez tenha sido pesado,
+          talvez ninguém tenha percebido o quanto você se esforçou.
+        </p>
+
+        <p class="frase">
+          Mas eu percebo. Eu admiro você. Eu tenho orgulho de você.
+        </p>
+
+        <p>
+          A distância pode separar nossos abraços,
+          mas não separa o que eu sinto.
+          Eu continuo escolhendo você, nos dias bons,
+          nos dias difíceis e em cada saudade.
+        </p>
+
+        <p class="frase">
+          Te amo muito, minha Rainha. 🤍
+        </p>
+      </div>
+
+      <button onclick="mudarPagina(1)">Recomeçar</button>
+
+      <footer>
+        feito com carinho por <span>rafihx</span>
+      </footer>
+    </main>
+  </section>
+
+  <script>
+    function mudarPagina(numero) {
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document.getElementById("page" + numero).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    let pontos = 0;
+    let jogoAtivo = false;
+    let intervalo;
+
+    function iniciarJogo() {
+      pontos = 0;
+      jogoAtivo = true;
+
+      document.getElementById("score").textContent = "Carinhos recebidos: 0/7";
+      document.getElementById("mensagemJogo").style.display = "none";
+      document.getElementById("gameArea").innerHTML = "";
+
+      clearInterval(intervalo);
+      intervalo = setInterval(criarCoracao, 700);
+    }
+
+    function criarCoracao() {
+      if (!jogoAtivo) return;
+
+      const area = document.getElementById("gameArea");
+      const coracao = document.createElement("div");
+
+      coracao.classList.add("heart");
+      coracao.textContent = "💗";
+      coracao.style.left = Math.random() * 85 + "%";
+      coracao.style.top = "-35px";
+
+      coracao.onclick = function () {
+        pontos++;
+        document.getElementById("score").textContent =
+          "Carinhos recebidos: " + pontos + "/7";
+
+        coracao.remove();
+
+        if (pontos >= 7) {
+          jogoAtivo = false;
+          clearInterval(intervalo);
+          document.getElementById("gameArea").innerHTML = "";
+          document.getElementById("mensagemJogo").style.display = "block";
+        }
+      };
+
+      area.appendChild(coracao);
+
+      setTimeout(() => {
+        coracao.remove();
+      }, 3800);
+    }
+  </script>
+</body>
+</html>
